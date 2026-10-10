@@ -4,9 +4,13 @@ import { execSync } from "child_process";
 
 import { visualizer } from "rollup-plugin-visualizer";
 
-const commit = execSync("git rev-parse HEAD")
-  .toString()
-  .trim();
+let commit = "no commit found";
+
+try {
+  commit = execSync("git rev-parse HEAD").toString().trim();
+} catch {
+  commit = "no commit found";
+}
 
 export default defineConfig({
   ssr: false,
