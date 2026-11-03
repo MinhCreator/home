@@ -10,5 +10,7 @@
   "assets": {
     "directory": ".output/public",
     "not_found_handling": "single-page-application"
-  }
+  },
+  "workers_dev": false,
+  "preview_urls": false
 }
