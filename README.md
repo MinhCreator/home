@@ -111,6 +111,17 @@ The app is configured as a client-rendered static SolidStart application. Run `n
 npm run deploy
 ```
 
+When deploying from a Git-connected Worker (Workers Builds), use these settings:
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy --config wrangler.jsonc` |
+| Preview command | `npx wrangler preview --config wrangler.jsonc` (only used if preview builds are enabled) |
+| Build variable | `NODE_VERSION=22` |
+
+The explicit `--config wrangler.jsonc` is required. In CI environments Vinxi's build also emits a Cloudflare server configuration at `.output/server/wrangler.json` plus a `.wrangler/deploy/config.json` redirect. That generated config expects a server entry point (`index.mjs`) that this client-rendered app never produces, so Wrangler must be pointed at `wrangler.jsonc` instead of following the redirect.
+
 Run `npx wrangler dev` after a build to preview the deployment locally. Local paths in `wrangler.jsonc` are relative to the project root, so the build must exist before deploying or previewing.
 
 The service worker is registered by the client entry point and caches the application shell and runtime assets in production. The first online visit is needed to populate the caches. External API responses still depend on their source being available and permitting browser requests.
