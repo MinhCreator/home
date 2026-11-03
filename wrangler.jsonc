@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "home",
+  "compatibility_date": "2026-11-03",
+  "observability": {
+    "enabled": true
+  },
+  // Client-rendered SolidStart build: `vinxi build` writes the deployable
+  // static site to .output/public, so this Worker only serves static assets.
+  "assets": {
+    "directory": ".output/public",
+    "not_found_handling": "single-page-application"
+  }
+}

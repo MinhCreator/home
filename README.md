@@ -42,6 +42,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 | `npm run dev` | Start the local development server. |
 | `npm run build` | Create a production build and bundle report. |
 | `npm run start` | Start the production server from the built output. |
+| `npm run deploy` | Build and deploy the static site to Cloudflare Workers. |
 
 ## Using the Homepage
 
@@ -93,6 +94,7 @@ src/utils/              Browser storage, caching, colors, and API helpers
 src/widgets/            Widget implementations and widget registry
 app.config.js           SolidStart, Tailwind, and bundle visualizer config
 package.json            Scripts, dependencies, and Node.js requirement
+wrangler.jsonc          Cloudflare Workers deployment config
 ```
 
 New widget files ending in `_widget.js` under `src/widgets/` are discovered automatically by the widget registry. A widget should extend `WidgetTemplate` and implement its content and settings behavior.
@@ -100,6 +102,16 @@ New widget files ending in `_widget.js` under `src/widgets/` are discovered auto
 ## Deployment Notes
 
 The app is configured as a client-rendered static SolidStart application. Run `npm run build` and deploy the generated output using the hosting provider's SolidStart/Vinxi instructions.
+
+### Cloudflare Workers
+
+`wrangler.jsonc` deploys the build output (`.output/public`) as static assets on Cloudflare Workers, with unknown paths falling back to `index.html` for client-side routing. Point any custom domain or route at the `home` Worker in the Cloudflare dashboard.
+
+```bash
+npm run deploy
+```
+
+Run `npx wrangler dev` after a build to preview the deployment locally. Local paths in `wrangler.jsonc` are relative to the project root, so the build must exist before deploying or previewing.
 
 The service worker is registered by the client entry point and caches the application shell and runtime assets in production. The first online visit is needed to populate the caches. External API responses still depend on their source being available and permitting browser requests.
 

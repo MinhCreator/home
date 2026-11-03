@@ -4,7 +4,8 @@
   "scripts": {
     "dev": "vinxi dev",
     "build": "vinxi build",
-    "start": "vinxi start"
+    "start": "vinxi start",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@kobalte/core": "^0.13.14",
@@ -28,7 +29,8 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.7",
-    "tailwindcss": "^4.0.7"
+    "tailwindcss": "^4.0.7",
+    "wrangler": "^4.157.0"
   },
   "engines": {
     "node": ">=22"
