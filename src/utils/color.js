@@ -37,7 +37,6 @@ function stringToHSV(s) {
 }
 
 export function hsvToString(hsv) {
-  console.log(hsv)
   return hsv.join(",")
 }
 

@@ -40,8 +40,6 @@ export class Widgets extends SettingTemplate {
     async save(shouldSave) {
         await super.save(shouldSave)
 
-        console.log(this.settings.widgets)
-
         for (let widget of this.settings.widgets) widget.save(shouldSave)
 
         super.save(shouldSave)
