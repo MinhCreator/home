@@ -65,10 +65,10 @@ export default class ProgressWidget extends WidgetTemplate {
                     <CountUp
                         endVal={getYearProgress()}
                         decimalPlaces={2}
-                        duration={5.57}
+                        duration={this.settings.animate ? 5.57 : 0}
                         easingFn={(n) => getCurve(2 * n)}
                         suffix="%"
-                        autoAnimate={this.settings.animate}
+                        autoAnimate
                         autoAnimateDelay={100}
                         class="text-3xl font-semibold"
                     ></CountUp>
