@@ -2,6 +2,8 @@
 
 A customizable personal homepage built with SolidJS and SolidStart. It combines a clock, date, fast search shortcuts, and a configurable widget dashboard in a lightweight browser-based start page.
 
+Live at [https://home.d6f4e5.me/](https://home.d6f4e5.me/).
+
 Example of what it can look like after customizing (this is not the default layout):
 <!-- Add a screenshot or other showcase image here, for example: -->
 ![Homepage example](docs/example.png)
@@ -22,7 +24,7 @@ Example of what it can look like after customizing (this is not the default layo
 
 ## Using the Homepage
 
-These sections assume the app is running. See [Running Locally](#running-locally) if you haven't started it yet.
+The features below work the same on the hosted site and on a local instance.
 
 ### Settings
 
