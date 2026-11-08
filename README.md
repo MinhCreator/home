@@ -2,6 +2,7 @@
 
 A customizable personal homepage built with SolidJS and SolidStart. It combines a clock, date, fast search shortcuts, and a configurable widget dashboard in a lightweight browser-based start page.
 
+Example of what it can look like after customizing (this is not the default layout):
 <!-- Add a screenshot or other showcase image here, for example: -->
 ![Homepage example](docs/example.png)
 
@@ -19,32 +20,15 @@ A customizable personal homepage built with SolidJS and SolidStart. It combines 
 - Browser localStorage persistence.
 - Production service-worker caching for a more resilient offline experience.
 
-## Requirements
-
-- Node.js 22 or newer.
-- npm.
-
-## Getting Started
-
-Install dependencies and start the development server:
-
-```bash
-npm install
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## Available Scripts
-
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the local development server. |
-| `npm run build` | Create a production build and bundle report. |
-| `npm run start` | Start the production server from the built output. |
-| `npm run deploy` | Build and deploy the static site to Cloudflare Workers. |
-
 ## Using the Homepage
+
+These sections assume the app is running. See [Running Locally](#running-locally) if you haven't started it yet.
+
+### Settings
+
+Press `Ctrl + .` to open the settings panel. Settings are grouped into Appearance, Search, Widgets, Data Management, and About.
+
+Changes are kept in the browser and can be exported as `settings.json`. Importing a valid export restores the saved configuration; resetting data clears local settings and reloads the page.
 
 ### Search
 
@@ -56,12 +40,6 @@ Type a configured shortcut followed by a value. The default shortcuts include:
 Press `Enter` to navigate in the current tab, or `Ctrl + Enter` on Windows and Linux (`Cmd + Enter` on macOS) to open the result in a new tab.
 
 If no shortcut matches, the input is sent to the selected search engine.
-
-### Settings
-
-Press `Ctrl + .` to open the settings panel. Settings are grouped into Appearance, Search, Widgets, Data Management, and About.
-
-Changes are kept in the browser and can be exported as `settings.json`. Importing a valid export restores the saved configuration; resetting data clears local settings and reloads the page.
 
 ## Widget Data Sources
 
@@ -82,6 +60,33 @@ Widgets that use external data expect a URL entered in their widget settings. Th
 	```
 
 - **Time Progress** is self-contained and does not require a data source.
+
+## Running Locally
+
+### Requirements
+
+- Node.js 22 or newer.
+- npm.
+
+### Getting Started
+
+Install dependencies and start the development server:
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local development server. |
+| `npm run build` | Create a production build and bundle report. |
+| `npm run start` | Start the production server from the built output. |
+| `npm run deploy` | Build and deploy the static site to Cloudflare Workers. |
 
 ## Project Structure
 
