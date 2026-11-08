@@ -2,9 +2,9 @@
 
 A customizable personal homepage built with SolidJS and SolidStart. It combines a clock, date, fast search shortcuts, and a configurable widget dashboard in a lightweight browser-based start page.
 
-<!-- Add a screenshot or other showcase image here, for example:
+<!-- Add a screenshot or other showcase image here, for example: -->
 ![Homepage example](docs/example.png)
--->
+
 
 ## Features
 
