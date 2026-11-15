@@ -1,3 +1,5 @@
+import { For } from "solid-js";
+import { changelog, VERSION } from "~/changelog";
 import { SettingTemplate } from "./setting_template";
 
 export class About extends SettingTemplate {
@@ -26,7 +28,35 @@ export class About extends SettingTemplate {
                         <p>{short}</p>
                     </a>
                 </div>
-                <p class='text-gs-50'>© 2026 d6f4e5</p>
+                <div class="mt-6 space-y-4">
+                    <div class="flex items-baseline justify-between">
+                        <p class="uppercase tracking-widest text-xs text-gs-50">Changelog</p>
+                        <p class="text-xs text-gs-50">v{VERSION}</p>
+                    </div>
+                    <div class='max-h-[42vh] overflow-auto px-2'>
+                        <For each={changelog}>
+                            {(entry) => (
+                                <div>
+                                    <div class="flex items-baseline gap-2">
+                                        <p class="text-sm">v{entry.version}</p>
+                                        <p class="text-xs text-gs-50">{entry.date}</p>
+                                    </div>
+                                    <ul class="mt-1 space-y-1">
+                                        <For each={entry.changes}>
+                                            {(change) => (
+                                                <li class="flex gap-2 text-xs text-gs-50">
+                                                    <span aria-hidden="true">•</span>
+                                                    <span>{change}</span>
+                                                </li>
+                                            )}
+                                        </For>
+                                    </ul>
+                                </div>
+                            )}
+                        </For>
+                    </div>
+                </div>
+                <p class='text-gs-50 pt-2'>© 2026 d6f4e5</p>
             </div>
         )
     }
