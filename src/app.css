@@ -106,6 +106,7 @@
 
   --shadow-color: var(--color-n-50);
   --trail-color: var(--color-accent-50);
+  --show-icon: 'block';
 }
 
 body {

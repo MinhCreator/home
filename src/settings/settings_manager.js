@@ -4,12 +4,24 @@ import {
     DialogHeader,
 } from "~/components/ui/dialog"
 
-import { createSignal, onMount, onCleanup, For } from "solid-js";
+import { createSignal, onMount, onCleanup, For, createRoot } from "solid-js";
 import { lsm } from "~/utils/localStorage_manager";
 
 export class SettingManager {
     constructor() {
         this.settings = [];
+
+        this.state = createRoot((dispose) => {
+            const [open, setOpen] = createSignal(false);
+
+            return {
+                open, setOpen, dispose
+            }
+        })
+    }
+
+    expose_set_open() {
+        return this.state.setOpen
     }
 
     verify(imp) {
@@ -95,12 +107,12 @@ export class SettingManager {
     }
 
     render() {
-        const [open, setOpen] = createSignal(false);
+        const {open, setOpen, dispose} = this.state
         const [current, setCurrent] = createSignal(this.settings[0].heading);
 
         onMount(() => {
             const toggleSettings = (e) => {
-                if (e.key === '.' && e.ctrlKey) {
+                if (e.key === '.' && (e.ctrlKey || e.metaKey)) {
                     setOpen(!open());
                 }
             }
@@ -109,6 +121,7 @@ export class SettingManager {
 
             onCleanup(() => {
                 window.removeEventListener("keyup", toggleSettings);
+                dispose()
             });
         })
 

@@ -17,10 +17,6 @@ export class TimeTrail extends SettingTemplate {
         })
     }
 
-    get_trail_color() {
-        return this.settings.trail_color;
-    }
-
     update() {
         super.update()
 
