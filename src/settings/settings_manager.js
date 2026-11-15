@@ -90,7 +90,7 @@ export class SettingManager {
 
     async save(save) {
         for (let setting of this.settings) {
-            await setting.save(save)
+            setting.save(save)
         }
     }
 

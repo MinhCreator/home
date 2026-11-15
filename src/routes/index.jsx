@@ -10,7 +10,7 @@ export default function Home() {
     return (
         <div class="grid place-items-center content-center h-screen w-screen space-y-8">
             <div class="select-none text-center w-3/5">
-                <Time></Time>
+                <Time TimeTrailSetting={settings.get('time')}></Time>
                 <CalDate></CalDate>
                 <br></br>
                 <Search SearchSetting={settings.get('search')}></Search>

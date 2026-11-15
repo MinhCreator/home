@@ -1,4 +1,5 @@
 import { createSignal, onMount, onCleanup  } from "solid-js"
+import { formatColor } from "~/utils/color";
 
 export function Time() {
     const [time, setTime] = createSignal(get_time())
@@ -15,7 +16,9 @@ export function Time() {
     });
 
     return (
-        <p class="text-6xl font-medium mb-2">{time()} <span class="text-accent-50">{trail()}</span></p>
+        <p id='time' class="text-6xl font-medium mb-2">{time()} <span style={{
+            "color": "var(--trail-color)"
+        }} id='time-trail' >{trail()}</span></p>
     )
 }
 

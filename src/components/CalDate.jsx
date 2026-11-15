@@ -12,7 +12,7 @@ export function CalDate() {
     });
 
     return (
-        <p>{date()}</p>
+        <p id='date'>{date()}</p>
     )
 }
 
